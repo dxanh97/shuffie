@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ *
+ *  Design tokens.
+ *
+ *  `static` keeps every variable in the output. Card measurements are
+ *  scaled from a reference width at runtime, so a handful of these are
+ *  read from inline styles that Tailwind's scanner cannot see.
+ * ------------------------------------------------------------------ */
+@theme static {
+  --font-sans: "Elms Sans", "Elms Sans Trial", ui-sans-serif, system-ui, sans-serif;
+
+  /* app chrome — felt table, chunky controls */
+  --color-ink: #141c1e;
+  --color-cream: #f6efdd;
+  --color-felt-hi: #2c5049;
+  --color-felt-lo: #101f22;
+  --color-felt-deep: #0a1416;
+  --color-panel: #22383a;
+  --color-panel-deep: #16292b;
+  --color-panel-flat: #2c4042;
+  --color-steel: #4a6b6e;
+  --color-jade: #3f8f6a;
+  --color-accent: #3aa7e0;
+  --color-danger: #e04a3f;
+  --color-danger-dim: #4a2b26;
+  --color-gold: #e8b73f;
+
+  /* card chassis — achromatic by design, never tinted per card */
+  --color-card-rim: #0b0b0d;
+  --color-card-slab: #050506;
+  --color-card-face: #1a1a1e;
+  --color-card-well: #26262b;
+  --color-card-line: #f3f2ee;
+
+  --ease-back: cubic-bezier(0.34, 1.42, 0.64, 1);
+  --ease-glide: cubic-bezier(0.16, 0.84, 0.3, 1);
+  --ease-toss: cubic-bezier(0.3, 0.05, 0.7, 0.45);
+
+  --shadow-plate: 0 3px 0 var(--color-ink);
+  --shadow-chunky: 0 4px 0 var(--color-ink), 0 6px 12px rgb(0 0 0 / 0.3);
+  --shadow-pressed: 0 1px 0 var(--color-ink), inset 0 2px 6px rgb(0 0 0 / 0.35);
+  --shadow-tile: 0 5px 0 var(--color-ink), 0 10px 18px rgb(0 0 0 / 0.3);
+  --shadow-tile-lift: 0 7px 0 var(--color-ink), 0 14px 26px rgb(0 0 0 / 0.4);
+  --shadow-modal: 0 6px 0 var(--color-ink), 0 22px 44px rgb(0 0 0 / 0.5);
+
+  --animate-sway: sway 3.1s ease-in-out infinite alternate;
+  --animate-bump: bump 0.34s ease-out;
+  --animate-drift: drift 26s ease-in-out infinite;
+  --animate-rise: rise 0.26s var(--ease-glide) both;
+}
+
+@keyframes sway {
+  0% {
+    transform: rotate(-1.5deg) translateY(-2px);
+  }
+  100% {
+    transform: rotate(1.5deg) translateY(2px);
+  }
+}
+
+@keyframes bump {
+  0% {
+    transform: scale(1, 1);
+  }
+  30% {
+    transform: scale(1.14, 0.86);
+  }
+  60% {
+    transform: scale(0.95, 1.06);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate(-8%, -4%) scale(1);
+  }
+  50% {
+    transform: translate(9%, 6%) scale(1.16);
+  }
+  100% {
+    transform: translate(-8%, -4%) scale(1);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@layer base {
+  html,
+  body {
+    @apply bg-felt-deep text-cream;
+    color-scheme: dark;
+  }
+
+  input::placeholder {
+    @apply text-cream/35;
+  }
+}
+
+@layer components {
+  /* Material Symbols only renders its ligatures with these settings. */
+  .msym {
+    font-family: "Material Symbols Rounded";
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    display: inline-block;
+    direction: ltr;
+    font-variation-settings:
+      "FILL" 1,
+      "wght" 600,
+      "GRAD" 0,
+      "opsz" 40;
+    font-feature-settings: "liga" 1;
+    font-variant-ligatures: normal;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+}
