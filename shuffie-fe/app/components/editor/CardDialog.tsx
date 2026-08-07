@@ -141,20 +141,20 @@ export function CardDialog({
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap justify-between gap-2.5">
-        <div>
-          {!isNew && (
-            <Chip variant="danger" onClick={() => onDelete(card.id)}>
-              Delete card
-            </Chip>
-          )}
-        </div>
-        <div className="flex flex-wrap gap-2.5">
+      <div className="mt-5 flex flex-wrap items-center gap-2.5">
+        {!isNew && (
+          <Chip variant="danger" onClick={() => onDelete(card.id)}>
+            <span className="sm:hidden">Delete</span>
+            <span className="hidden sm:inline">Delete card</span>
+          </Chip>
+        )}
+        <div className="ml-auto flex gap-2.5">
           <Chip variant="steel" onClick={onClose}>
             Cancel
           </Chip>
           <Chip variant="accent" onClick={save}>
-            Save card
+            <span className="sm:hidden">Save</span>
+            <span className="hidden sm:inline">Save card</span>
           </Chip>
         </div>
       </div>

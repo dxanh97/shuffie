@@ -5,6 +5,8 @@ import { Card } from "~/components/card";
 import { Chip, ChipLink, ConfirmDialog, Sym } from "~/components/ui";
 import { useDeckLibrary } from "~/context/DeckLibraryContext";
 import { useSound } from "~/context/SoundContext";
+import { useElementSize } from "~/hooks/useElementSize";
+import { useMediaQuery } from "~/hooks/useMediaQuery";
 import { REF_W } from "~/lib/constants";
 import { artSize } from "~/lib/decks";
 import { cardCount } from "~/lib/format";
@@ -15,7 +17,9 @@ import { AddCardTile } from "./AddCardTile";
 import { CardDialog } from "./CardDialog";
 import { DeckNameInput } from "./DeckNameInput";
 
+const GRID_GAP = 18;
 const TILE_W = 156;
+const PHONE_COLUMNS = 2;
 
 export function DeckEditor({ deck }: { deck: Deck }) {
   const { updateDeck, removeDeck, saving } = useDeckLibrary();
@@ -25,6 +29,13 @@ export function DeckEditor({ deck }: { deck: Deck }) {
   const [editing, setEditing] = useState<DraftCard | null>(null);
   const [killing, setKilling] = useState(false);
   const artUsed = useMemo(() => artSize(deck), [deck]);
+
+  const [gridRef, grid] = useElementSize<HTMLDivElement>({ w: 0, h: 0 });
+  const wide = useMediaQuery("(min-width: 40rem)");
+  const tileW =
+    wide || grid.w === 0
+      ? TILE_W
+      : Math.floor((grid.w - GRID_GAP * (PHONE_COLUMNS - 1)) / PHONE_COLUMNS);
 
   const saveCard = (next: DeckCard) => {
     const exists = deck.cards.some((c) => c.id === next.id);
@@ -72,7 +83,7 @@ export function DeckEditor({ deck }: { deck: Deck }) {
 
         <div className="ml-auto">
           <Chip variant="danger" onClick={() => setKilling(true)}>
-            Delete deck
+            <Sym name="delete" size={20} fallback="🗑️" />
           </Chip>
         </div>
       </div>
@@ -83,22 +94,22 @@ export function DeckEditor({ deck }: { deck: Deck }) {
         </p>
       )}
 
-      <div className="flex flex-wrap gap-[18px]">
+      <div ref={gridRef} className="flex flex-wrap" style={{ gap: GRID_GAP }}>
         {deck.cards.map((card) => (
           <button
             key={card.id}
             type="button"
             onClick={() => setEditing(card)}
             title={card.name ? `Edit ${card.name}` : "Edit card"}
-            style={{ borderRadius: 20 * (TILE_W / REF_W) }}
+            style={{ borderRadius: 20 * (tileW / REF_W) }}
             className="focus-visible:outline-gold cursor-pointer focus-visible:outline-3 focus-visible:outline-offset-2"
           >
-            <Card card={card} width={TILE_W} />
+            <Card card={card} width={tileW} />
           </button>
         ))}
 
         <AddCardTile
-          width={TILE_W}
+          width={tileW}
           onClick={() =>
             setEditing({ id: uid("card"), name: "", image: null, fresh: true })
           }
@@ -114,11 +125,11 @@ export function DeckEditor({ deck }: { deck: Deck }) {
             variant="accent"
             onClick={() => play("ui")}
           >
-            Shuffle &amp; play
+            Shuffle
           </ChipLink>
         ) : (
           <Chip size="lg" variant="accent" disabled>
-            Shuffle &amp; play
+            Shuffle
           </Chip>
         )}
       </div>

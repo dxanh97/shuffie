@@ -1,8 +1,13 @@
+import type { CSSProperties } from "react";
+
 import { CardBack, CardFace } from "~/components/card";
 import { REF_W } from "~/lib/constants";
 import { hash01 } from "~/lib/random";
 import type { Geometry } from "~/lib/table-layout";
 import type { DeckCard, Motion, Placement } from "~/types";
+
+const MAX_RENDER_SCALE = 3;
+const SWAY_LIFT = 2;
 
 interface TableCardProps {
   card: DeckCard;
@@ -31,7 +36,11 @@ export function TableCard({
   label,
   onHover,
 }: TableCardProps) {
-  const k = geo.cardW / REF_W;
+  const renderScale = Math.min(Math.max(geo.focus, 1), MAX_RENDER_SCALE);
+  const renderW = geo.cardW * renderScale;
+  const renderH = geo.cardH * renderScale;
+
+  const k = renderW / REF_W;
   const lifted = placement.hot || placement.focused;
 
   /* a hard outline cannot share the card's corner radius cleanly at every
@@ -45,12 +54,14 @@ export function TableCard({
     <div
       className="absolute top-1/2 left-1/2 will-change-transform"
       style={{
-        width: geo.cardW,
-        height: geo.cardH,
-        marginLeft: -geo.cardW / 2,
-        marginTop: -geo.cardH / 2,
+        width: renderW,
+        height: renderH,
+        marginLeft: -renderW / 2,
+        marginTop: -renderH / 2,
         zIndex: Math.round(placement.z),
-        transform: `translate3d(${placement.x}px, ${placement.y}px, 0) rotate(${placement.r}deg) scale(${placement.s})`,
+        /* translate is read in the parent's space, so it stays in table px;
+           only the scale carries the downsample */
+        transform: `translate3d(${placement.x}px, ${placement.y}px, 0) rotate(${placement.r}deg) scale(${placement.s / renderScale})`,
         transition: `transform ${motion.t}s ${motion.e} ${motion.d}s`,
       }}
     >
@@ -58,13 +69,18 @@ export function TableCard({
         className={`h-full w-full transition-shadow duration-200 ${
           swaying ? "motion-safe:animate-sway" : ""
         }`}
-        style={{
-          perspective: 900,
-          animationDelay: `${-hash01(card.id) * 3.1}s`,
-          animationDuration: placement.hot ? "1.4s" : "3.1s",
-          borderRadius: 20 * k,
-          boxShadow: `${depth}${glow}`,
-        }}
+        style={
+          {
+            perspective: 900 * renderScale,
+            "--sway-lift": `${SWAY_LIFT * renderScale}px`,
+            "--ring-w": `${3 * renderScale}px`,
+            "--ring-offset": `${2 * renderScale}px`,
+            animationDelay: `${-hash01(card.id) * 3.1}s`,
+            animationDuration: placement.hot ? "1.4s" : "3.1s",
+            borderRadius: 20 * k,
+            boxShadow: `${depth}${glow}`,
+          } as CSSProperties
+        }
       >
         <div
           role={onActivate ? "button" : undefined}
@@ -83,7 +99,7 @@ export function TableCard({
           }
           onMouseEnter={pickable ? () => onHover?.(true) : undefined}
           onMouseLeave={onHover ? () => onHover(false) : undefined}
-          className={`focus-visible:outline-gold relative h-full w-full outline-none transform-3d focus-visible:outline-3 focus-visible:outline-offset-2 ${
+          className={`card-ring relative h-full w-full transform-3d outline-none ${
             onActivate ? "cursor-pointer" : "cursor-default"
           }`}
           style={{
@@ -92,8 +108,8 @@ export function TableCard({
             borderRadius: 20 * k,
           }}
         >
-          <CardFace card={card} width={geo.cardW} />
-          <CardBack width={geo.cardW} />
+          <CardFace card={card} width={renderW} />
+          <CardBack width={renderW} />
         </div>
       </div>
     </div>

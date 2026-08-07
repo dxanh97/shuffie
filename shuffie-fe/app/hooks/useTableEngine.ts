@@ -313,6 +313,7 @@ export function useTableEngine(
   /** Only cards that are settled and visible drift; the rest would look noisy. */
   const isSwaying = (id: string) => {
     if (overrides[id]) return false;
+    if (id === sel) return false;
     if (viewing && pile.includes(id)) return true;
     if (spread.includes(id)) return true;
     if (stock.length && stock[0] === id) return true;

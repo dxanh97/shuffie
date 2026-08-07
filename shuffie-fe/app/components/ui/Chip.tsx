@@ -21,10 +21,14 @@ const SIZES: Record<ChipSize, string> = {
 const BASE =
   "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[10px] " +
   "border-3 border-ink font-black tracking-[0.04em] whitespace-nowrap text-cream " +
-  "uppercase shadow-chunky transition-[transform,box-shadow,background-color] " +
-  "duration-100 ease-out active:translate-y-[3px] active:shadow-pressed " +
+  "uppercase shadow-chunky transition-[transform,box-shadow,filter] " +
+  "duration-100 ease-out " +
+  "hover:not-disabled:-translate-y-0.5 hover:not-disabled:shadow-chunky-lift " +
+  "hover:not-disabled:brightness-110 " +
+  "active:not-disabled:translate-y-[3px] active:not-disabled:shadow-pressed " +
+  "active:not-disabled:brightness-100 " +
   "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-gold " +
-  "disabled:translate-y-0 disabled:cursor-not-allowed disabled:bg-panel-flat " +
+  "disabled:cursor-not-allowed disabled:bg-panel-flat " +
   "disabled:text-cream/40 disabled:shadow-none";
 
 /** Shared with ChipLink, so a navigating chip looks identical to a pressing one. */
