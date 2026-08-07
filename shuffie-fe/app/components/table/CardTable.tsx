@@ -15,7 +15,8 @@ import { TableControls } from "./TableControls";
 import { TablePrompt } from "./TablePrompt";
 import { TableTopBar } from "./TableTopBar";
 
-/** Which action a card offers right now, and how to describe it. */
+const OVERSIZE_LIMIT = 24;
+
 interface CardAction {
   onActivate?: () => void;
   label?: string;
@@ -33,6 +34,7 @@ export function CardTable({ deck }: { deck: Deck }) {
 
   const { spread, pile, sel, viewing, busy } = engine;
   const spent = engine.started && !busy && !spread.length && !engine.stock.length;
+  const lightweight = deck.cards.length > OVERSIZE_LIMIT;
 
   const actionFor = (
     id: string,
@@ -91,6 +93,7 @@ export function CardTable({ deck }: { deck: Deck }) {
                 motion={engine.motionOf(card.id)}
                 swaying={engine.isSwaying(card.id)}
                 selectable={selectable}
+                lightweight={lightweight}
                 onActivate={action.onActivate}
                 label={action.label}
                 onHover={

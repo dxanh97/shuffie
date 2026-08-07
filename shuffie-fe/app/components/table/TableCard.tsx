@@ -18,6 +18,8 @@ interface TableCardProps {
   swaying: boolean;
   /** In the fan and available to be revealed — the only hover target. */
   selectable: boolean;
+  /** Big deck: skip the oversized texture, which does not fit in GPU memory. */
+  lightweight: boolean;
   /** What a click or Enter does, when the card is a target. */
   onActivate?: () => void;
   /** Describes that action for assistive tech. */
@@ -32,11 +34,14 @@ export function TableCard({
   motion,
   swaying,
   selectable,
+  lightweight,
   onActivate,
   label,
   onHover,
 }: TableCardProps) {
-  const renderScale = Math.min(Math.max(geo.focus, 1), MAX_RENDER_SCALE);
+  const renderScale = lightweight
+    ? 1
+    : Math.min(Math.max(geo.focus, 1), MAX_RENDER_SCALE);
   const renderW = geo.cardW * renderScale;
   const renderH = geo.cardH * renderScale;
 
@@ -48,9 +53,12 @@ export function TableCard({
     : `0 ${12 * k}px 0 var(--color-card-slab), 0 ${18 * k}px ${30 * k}px rgb(0 0 0 / 0.5)`;
   const glow = placement.focused ? `, 0 0 ${30 * k}px rgb(232 183 63 / 0.45)` : "";
 
+  /* Deliberately no will-change: it pins every card to its own compositor
+     layer for the whole session, and a big deck exhausts GPU memory that way.
+     The browser promotes a card on its own while its transition runs. */
   return (
     <div
-      className="absolute top-1/2 left-1/2 will-change-transform"
+      className="absolute top-1/2 left-1/2"
       style={{
         width: renderW,
         height: renderH,

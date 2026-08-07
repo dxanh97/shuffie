@@ -12,6 +12,8 @@ type Overrides = Record<string, Partial<Placement>>;
 
 const DEFAULT_MOTION: Motion = { d: 0, t: 0.4, e: EASE_BACK };
 
+const SWAY_LIMIT = 24;
+
 /** Give every id in `list` the same kind of motion. */
 const motionFor = (
   list: string[],
@@ -313,7 +315,7 @@ export function useTableEngine(
     if (overrides[id]) return false;
     if (id === sel) return false;
     if (viewing && pile.includes(id)) return true;
-    if (spread.includes(id)) return true;
+    if (spread.includes(id)) return spread.length <= SWAY_LIMIT;
     if (stock.length && stock[0] === id) return true;
     if (pile.length && pile[pile.length - 1] === id) return true;
     return false;
