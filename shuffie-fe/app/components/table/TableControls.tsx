@@ -54,9 +54,9 @@ export function TableControls({
             variant="accent"
             disabled={!canShuffle}
             onClick={() => onShuffle(false)}
-            title="Shuffle & deal (S)"
+            title="Shuffle (S)"
           >
-            Shuffle &amp; deal
+            Shuffle
           </Chip>
           <Chip
             size="lg"

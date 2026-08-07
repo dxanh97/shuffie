@@ -4,7 +4,6 @@ import { REF_W } from "~/lib/constants";
 import { clamp01 } from "~/lib/math";
 import type { DeckCard } from "~/types";
 
-/** Long names step down in size so three clamped lines still fit the well. */
 function nameSize(name: string, hasImage: boolean): number {
   const t = clamp01((name.length - 14) / 36);
   return hasImage ? 26 - 5 * t : 34 - 13 * t;
@@ -32,7 +31,6 @@ export function CardFace({ card, width }: CardFaceProps) {
 
   const nameStyle: CSSProperties = {
     fontSize: nameSize(name, Boolean(image)) * k,
-    lineHeight: image ? (long ? 1.14 : 1.12) : 1.08,
   };
 
   return (

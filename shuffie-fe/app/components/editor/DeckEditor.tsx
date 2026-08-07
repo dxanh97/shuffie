@@ -59,7 +59,7 @@ export function DeckEditor({ deck }: { deck: Deck }) {
   };
 
   return (
-    <div className="relative z-20 px-5 pt-2.5 pb-[104px]">
+    <div className="relative z-20 px-5 pt-0 pb-[104px]">
       <div className="relative mb-[18px] flex flex-wrap items-center gap-2.5">
         <ChipLink
           to="/"
@@ -82,7 +82,7 @@ export function DeckEditor({ deck }: { deck: Deck }) {
         </div>
 
         <div className="ml-auto">
-          <Chip variant="danger" onClick={() => setKilling(true)}>
+          <Chip size="icon" variant="danger" onClick={() => setKilling(true)}>
             <Sym name="delete" size={20} fallback="🗑️" />
           </Chip>
         </div>
@@ -125,11 +125,11 @@ export function DeckEditor({ deck }: { deck: Deck }) {
             variant="accent"
             onClick={() => play("ui")}
           >
-            Shuffle
+            <Sym name="play_arrow" size={24} fallback="▶" />
           </ChipLink>
         ) : (
           <Chip size="lg" variant="accent" disabled>
-            Shuffle
+            <Sym name="play_arrow" size={20} fallback="▶" />
           </Chip>
         )}
       </div>

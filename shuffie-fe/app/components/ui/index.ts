@@ -7,5 +7,4 @@ export { Field } from "./Field";
 export { FieldLabel } from "./FieldLabel";
 export { Modal } from "./Modal";
 export type { ModalSize } from "./Modal";
-export { SpeakerIcon } from "./SpeakerIcon";
 export { Sym } from "./Sym";

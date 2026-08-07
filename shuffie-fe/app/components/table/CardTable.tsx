@@ -79,7 +79,7 @@ export function CardTable({ deck }: { deck: Deck }) {
             const placement = engine.placements[card.id];
             if (!placement) return null;
             const inFan = spread.includes(card.id);
-            const pickable = inFan && sel === null && !busy && !viewing;
+            const selectable = inFan && sel === null && !busy && !viewing;
             const action = actionFor(card.id, card.name, placement);
 
             return (
@@ -90,7 +90,7 @@ export function CardTable({ deck }: { deck: Deck }) {
                 placement={placement}
                 motion={engine.motionOf(card.id)}
                 swaying={engine.isSwaying(card.id)}
-                pickable={pickable}
+                selectable={selectable}
                 onActivate={action.onActivate}
                 label={action.label}
                 onHover={

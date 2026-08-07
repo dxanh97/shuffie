@@ -31,6 +31,9 @@
   --color-card-slab: #050506;
   --color-card-face: #1a1a1e;
   --color-card-well: #26262b;
+  /* the weave's dark band: one step down from the well, ~1.1:1 against it, so
+     the back reads as textured stock rather than a graphic */
+  --color-card-weave: #1c1c20;
   --color-card-line: #f3f2ee;
 
   --ease-back: cubic-bezier(0.34, 1.42, 0.64, 1);

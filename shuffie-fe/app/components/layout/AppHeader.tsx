@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 
-import { Chip, SpeakerIcon, Sym } from "~/components/ui";
+import { Chip, Sym } from "~/components/ui";
 import { useSound } from "~/context/SoundContext";
 
 export function AppHeader() {
@@ -30,7 +30,11 @@ export function AppHeader() {
         aria-label={enabled ? "Mute sound" : "Unmute sound"}
         title={enabled ? "Mute sound" : "Unmute sound"}
       >
-        <SpeakerIcon on={enabled} />
+        {enabled ? (
+          <Sym name="volume_up" size={20} fallback="🔊" />
+        ) : (
+          <Sym name="volume_off" size={20} fallback="🔇" />
+        )}
       </Chip>
     </header>
   );

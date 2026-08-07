@@ -1,18 +1,23 @@
 import { REF_W } from "~/lib/constants";
 
-/** The shared back: a cross-hatched well with a single diamond. */
+/**
+ * The back reuses the front's chassis exactly — same size, radii, padding,
+ * border and shadow — so a flip never shifts the silhouette. Only the well
+ * differs: a diagonal weave filling it edge to edge, with no mark of any kind.
+ */
 export function CardBack({ width }: { width: number }) {
   const k = width / REF_W;
-  const line = Math.max(1, 2 * k);
-  const step = Math.max(4, 7 * k);
+  /* the band scales with the card like every other measurement; scaling the
+     pattern on its own would read as a different design at each size */
+  const band = 10 * k;
 
   return (
     <div
-      className="bg-card-rim absolute inset-0 box-border rotate-y-180 backface-hidden"
+      className="absolute inset-0 box-border rotate-y-180 bg-card-rim backface-hidden"
       style={{ borderRadius: 20 * k, padding: 7 * k }}
     >
       <div
-        className="border-card-line bg-card-face box-border h-full w-full"
+        className="box-border h-full w-full border-card-line bg-card-face"
         style={{
           borderRadius: 14 * k,
           borderWidth: Math.max(1, 3 * k),
@@ -20,28 +25,15 @@ export function CardBack({ width }: { width: number }) {
         }}
       >
         <div
-          className="bg-card-well relative h-full w-full overflow-hidden"
+          className="h-full w-full overflow-hidden bg-card-well"
           style={{
             borderRadius: 8 * k,
             boxShadow: `inset 0 0 0 ${Math.max(1, 2 * k)}px rgb(0 0 0 / 0.55)`,
-            backgroundImage: [
-              `repeating-linear-gradient(45deg, rgb(243 242 238 / 0.08) 0 ${line}px, transparent ${line}px ${step}px)`,
-              `repeating-linear-gradient(-45deg, rgb(0 0 0 / 0.32) 0 ${line}px, transparent ${line}px ${step}px)`,
-            ].join(", "),
+            backgroundImage: `repeating-linear-gradient(45deg, var(--color-card-well) 0 ${band}px, var(--color-card-weave) ${band}px ${band * 2}px)`,
+            /* anchored, so the stripe phase matches across a fanned hand */
+            backgroundPosition: "0 0",
           }}
-        >
-          <div
-            className="border-card-line/55 absolute top-1/2 left-1/2 rotate-45 border-solid"
-            style={{
-              width: 62 * k,
-              height: 62 * k,
-              marginLeft: -31 * k,
-              marginTop: -31 * k,
-              borderWidth: Math.max(1, 5 * k),
-              borderRadius: 6 * k,
-            }}
-          />
-        </div>
+        />
       </div>
     </div>
   );

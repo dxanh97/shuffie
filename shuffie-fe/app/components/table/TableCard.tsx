@@ -17,7 +17,7 @@ interface TableCardProps {
   /** Settled and visible, so it may drift a little. */
   swaying: boolean;
   /** In the fan and available to be revealed — the only hover target. */
-  pickable: boolean;
+  selectable: boolean;
   /** What a click or Enter does, when the card is a target. */
   onActivate?: () => void;
   /** Describes that action for assistive tech. */
@@ -31,7 +31,7 @@ export function TableCard({
   placement,
   motion,
   swaying,
-  pickable,
+  selectable,
   onActivate,
   label,
   onHover,
@@ -43,8 +43,6 @@ export function TableCard({
   const k = renderW / REF_W;
   const lifted = placement.hot || placement.focused;
 
-  /* a hard outline cannot share the card's corner radius cleanly at every
-     scale, so emphasis is depth and a warm glow instead */
   const depth = lifted
     ? `0 ${12 * k}px 0 var(--color-card-slab), 0 ${26 * k}px ${34 * k}px rgb(0 0 0 / 0.6)`
     : `0 ${12 * k}px 0 var(--color-card-slab), 0 ${18 * k}px ${30 * k}px rgb(0 0 0 / 0.5)`;
@@ -59,8 +57,6 @@ export function TableCard({
         marginLeft: -renderW / 2,
         marginTop: -renderH / 2,
         zIndex: Math.round(placement.z),
-        /* translate is read in the parent's space, so it stays in table px;
-           only the scale carries the downsample */
         transform: `translate3d(${placement.x}px, ${placement.y}px, 0) rotate(${placement.r}deg) scale(${placement.s / renderScale})`,
         transition: `transform ${motion.t}s ${motion.e} ${motion.d}s`,
       }}
@@ -97,7 +93,7 @@ export function TableCard({
                 }
               : undefined
           }
-          onMouseEnter={pickable ? () => onHover?.(true) : undefined}
+          onMouseEnter={selectable ? () => onHover?.(true) : undefined}
           onMouseLeave={onHover ? () => onHover(false) : undefined}
           className={`card-ring relative h-full w-full transform-3d outline-none ${
             onActivate ? "cursor-pointer" : "cursor-default"
