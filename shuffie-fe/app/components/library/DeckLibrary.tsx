@@ -24,7 +24,7 @@ export function DeckLibrary() {
 
   return (
     <div className="relative z-20 px-5 pt-2.5 pb-10">
-      <div className="text-cream/60 mb-[18px] text-[13px] font-black tracking-[0.1em] uppercase">
+      <div className="text-cream/60 mb-[18px] text-[13px] font-black tracking-[0.1em] lowercase">
         {deckCount(decks.length)}
       </div>
 

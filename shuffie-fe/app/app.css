@@ -108,6 +108,10 @@
     color-scheme: dark;
   }
 
+  * {
+    text-transform: lowercase !important;
+  }
+
   input::placeholder {
     @apply text-cream/35;
   }

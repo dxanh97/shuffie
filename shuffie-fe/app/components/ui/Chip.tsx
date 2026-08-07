@@ -21,7 +21,7 @@ const SIZES: Record<ChipSize, string> = {
 const BASE =
   "inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-[10px] " +
   "border-3 border-ink font-black tracking-[0.04em] whitespace-nowrap text-cream " +
-  "uppercase shadow-chunky transition-[transform,box-shadow,filter] " +
+  "lowercase shadow-chunky transition-[transform,box-shadow,filter] " +
   "duration-100 ease-out " +
   "hover:not-disabled:-translate-y-0.5 hover:not-disabled:shadow-chunky-lift " +
   "hover:not-disabled:brightness-110 " +
