@@ -33,7 +33,7 @@ export function useTableKeyboard(engine: TableEngine) {
 
       if (key === "s") {
         engine.shuffleAndDeal(false);
-      } else if (key === "n") {
+      } else if (key === "r") {
         engine.shuffleAndDeal(true);
       } else if (key === "arrowleft" || key === "arrowright") {
         if (!engine.spread.length) return;

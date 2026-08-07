@@ -9,7 +9,7 @@ interface TableControlsProps {
   onClosePile: () => void;
   onDiscard: () => void;
   onReturn: () => void;
-  onShuffle: (rakeInDiscards: boolean) => void;
+  onShuffle: (reset: boolean) => void;
 }
 
 const ROW =
@@ -63,9 +63,9 @@ export function TableControls({
             variant="jade"
             disabled={busy || !pileCount}
             onClick={() => onShuffle(true)}
-            title="Rake in discards (N)"
+            title="Reset (R)"
           >
-            Rake in discards
+            Reset
           </Chip>
         </>
       )}

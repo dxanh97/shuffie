@@ -45,7 +45,7 @@ export interface TableEngine {
   discardCard: () => void;
   openPile: () => void;
   closePile: () => void;
-  shuffleAndDeal: (rakeInDiscards: boolean) => void;
+  shuffleAndDeal: (reset: boolean) => void;
 }
 
 /**
@@ -144,7 +144,7 @@ export function useTableEngine(
     after(order.length * step * 1000 + 420, () => setBusy(false));
   };
 
-  const shuffleAndDeal = (rakeInDiscards: boolean) => {
+  const shuffleAndDeal = (reset: boolean) => {
     if (busy) return;
     clear();
     setBusy(true);
@@ -155,9 +155,7 @@ export function useTableEngine(
 
     const airborne = Object.keys(overrides).filter((id) => !pile.includes(id));
     const gathered = [...spread, ...airborne, ...stock];
-    /* the gather happens face down, so a real shuffle here stays invisible;
-       the riffles that follow are the part the player actually reads */
-    const all = fisherYates(rakeInDiscards ? [...gathered, ...pile] : gathered);
+    const all = fisherYates(reset ? [...gathered, ...pile] : gathered);
     if (!all.length) {
       setBusy(false);
       return;
@@ -165,7 +163,7 @@ export function useTableEngine(
 
     setOverrides({});
     setSpread([]);
-    if (rakeInDiscards) setPile([]);
+    if (reset) setPile([]);
     setStock(all);
     setMotion(
       motionFor(all, (i) => ({
