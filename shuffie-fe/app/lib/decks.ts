@@ -64,16 +64,12 @@ export const emptyDeck = (name: string): Deck => ({
   cards: [],
 });
 
-/** Dropped in on a first run so the table has something to shuffle. */
-export const seedDeck = (): Deck => ({
-  id: uid("deck"),
-  name: "Jokers",
-  cards: [
-    "Grimwhistle",
-    "Snorbulax the Perpetually Unbothered Fish",
-    "Grimwhistle, Devourer of Unattended Sandwiches",
-    "Ledgerbeast",
-    "The Understudy",
-    "Marrow",
-  ].map((name) => ({ id: uid("card"), name, image: null })),
-});
+export const seedDecks = (): Deck[] => {
+  const seedModules = import.meta.glob<Deck>("../seeds/*.json", {
+    eager: true,
+  });
+
+  return Object.entries(seedModules)
+    .sort(([fileA], [fileB]) => fileA.localeCompare(fileB))
+    .map(([, seed]) => seed);
+};

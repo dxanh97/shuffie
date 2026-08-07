@@ -16,7 +16,7 @@ import {
   loadIndex,
   saveDeck,
   saveIndex,
-  seedDeck,
+  seedDecks,
   summarize,
 } from "~/lib/decks";
 import { isDurable } from "~/lib/storage";
@@ -73,9 +73,10 @@ export function DeckLibraryProvider({ children }: { children: ReactNode }) {
     void (async () => {
       let index = await loadIndex();
       if (!index) {
-        const seed = seedDeck();
-        await saveDeck(seed);
-        index = [summarize(seed)];
+        const seeds = seedDecks();
+        const seedPromises = seeds.map((seed) => saveDeck(seed));
+        await Promise.all(seedPromises);
+        index = seeds.map(summarize);
         await saveIndex(index);
       }
       if (!alive) return;

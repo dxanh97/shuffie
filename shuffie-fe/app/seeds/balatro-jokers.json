@@ -1,0 +1,756 @@
+{
+  "id": "deck_msiscpbszl66v",
+  "name": "Balatro Jokers",
+  "cards": [
+    {
+      "id": "card_msiscpbs8bezb",
+      "name": "8 Ball",
+      "image": "https://balatrowiki.org/images/8_Ball.png"
+    },
+    {
+      "id": "card_msiscpbs1acdg",
+      "name": "Abstract Joker",
+      "image": "https://balatrowiki.org/images/Abstract_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsj7m5t",
+      "name": "Acrobat",
+      "image": "https://balatrowiki.org/images/Acrobat.png"
+    },
+    {
+      "id": "card_msiscpbsycidi",
+      "name": "Ancient Joker",
+      "image": "https://balatrowiki.org/images/Ancient_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsa5qlr",
+      "name": "Arrowhead",
+      "image": "https://balatrowiki.org/images/Arrowhead.png"
+    },
+    {
+      "id": "card_msiscpbshzqcr",
+      "name": "Astronomer",
+      "image": "https://balatrowiki.org/images/Astronomer.png"
+    },
+    {
+      "id": "card_msiscpbsdy8c6",
+      "name": "Banner",
+      "image": "https://balatrowiki.org/images/Banner.png"
+    },
+    {
+      "id": "card_msiscpbs5otf2",
+      "name": "Baron",
+      "image": "https://balatrowiki.org/images/Baron.png"
+    },
+    {
+      "id": "card_msiscpbs1dsdj",
+      "name": "Baseball Card",
+      "image": "https://balatrowiki.org/images/Baseball_Card.png"
+    },
+    {
+      "id": "card_msiscpbsjk9qd",
+      "name": "Blackboard",
+      "image": "https://balatrowiki.org/images/Blackboard.png"
+    },
+    {
+      "id": "card_msiscpbss0yvr",
+      "name": "Bloodstone",
+      "image": "https://balatrowiki.org/images/Bloodstone.png"
+    },
+    {
+      "id": "card_msiscpbs5u2nv",
+      "name": "Blue Joker",
+      "image": "https://balatrowiki.org/images/Blue_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsidnqf",
+      "name": "Blueprint",
+      "image": "https://balatrowiki.org/images/Blueprint.png"
+    },
+    {
+      "id": "card_msiscpbscvlm7",
+      "name": "Bootstraps",
+      "image": "https://balatrowiki.org/images/Bootstraps.png"
+    },
+    {
+      "id": "card_msiscpbstrvn4",
+      "name": "Brainstorm",
+      "image": "https://balatrowiki.org/images/Brainstorm.png"
+    },
+    {
+      "id": "card_msiscpbs7nbd7",
+      "name": "Bull",
+      "image": "https://balatrowiki.org/images/Bull.png"
+    },
+    {
+      "id": "card_msiscpbskoowd",
+      "name": "Burglar",
+      "image": "https://balatrowiki.org/images/Burglar.png"
+    },
+    {
+      "id": "card_msiscpbsjdwo7",
+      "name": "Burnt Joker",
+      "image": "https://balatrowiki.org/images/Burnt_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsv3oxk",
+      "name": "Business Card",
+      "image": "https://balatrowiki.org/images/Business_Card.png"
+    },
+    {
+      "id": "card_msiscpbsnk13h",
+      "name": "Campfire",
+      "image": "https://balatrowiki.org/images/Campfire.png"
+    },
+    {
+      "id": "card_msiscpbsnhj6y",
+      "name": "Canio",
+      "image": "https://balatrowiki.org/images/Canio.png"
+    },
+    {
+      "id": "card_msiscpbsid424",
+      "name": "Card Sharp",
+      "image": "https://balatrowiki.org/images/Card_Sharp.png"
+    },
+    {
+      "id": "card_msiscpbss45mp",
+      "name": "Cartomancer",
+      "image": "https://balatrowiki.org/images/Cartomancer.png"
+    },
+    {
+      "id": "card_msiscpbsd4c1p",
+      "name": "Castle",
+      "image": "https://balatrowiki.org/images/Castle.png"
+    },
+    {
+      "id": "card_msiscpbsjmr1b",
+      "name": "Cavendish",
+      "image": "https://balatrowiki.org/images/Cavendish.png"
+    },
+    {
+      "id": "card_msiscpbs10f7q",
+      "name": "Ceremonial Dagger",
+      "image": "https://balatrowiki.org/images/Ceremonial_Dagger.png"
+    },
+    {
+      "id": "card_msiscpbs5v5ts",
+      "name": "Certificate",
+      "image": "https://balatrowiki.org/images/Certificate.png"
+    },
+    {
+      "id": "card_msiscpbsk2aqa",
+      "name": "Chaos the Clown",
+      "image": "https://balatrowiki.org/images/Chaos_the_Clown.png"
+    },
+    {
+      "id": "card_msiscpbs0kvq1",
+      "name": "Chicot",
+      "image": "https://balatrowiki.org/images/Chicot.png"
+    },
+    {
+      "id": "card_msiscpbs35ax3",
+      "name": "Clever Joker",
+      "image": "https://balatrowiki.org/images/Clever_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsedj9j",
+      "name": "Cloud 9",
+      "image": "https://balatrowiki.org/images/Cloud_9.png"
+    },
+    {
+      "id": "card_msiscpbsvl6gn",
+      "name": "Constellation",
+      "image": "https://balatrowiki.org/images/Constellation.png"
+    },
+    {
+      "id": "card_msiscpbsaydu5",
+      "name": "Crafty Joker",
+      "image": "https://balatrowiki.org/images/Crafty_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsg3nkt",
+      "name": "Crazy Joker",
+      "image": "https://balatrowiki.org/images/Crazy_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsi0kbw",
+      "name": "Credit Card",
+      "image": "https://balatrowiki.org/images/Credit_Card.png"
+    },
+    {
+      "id": "card_msiscpbsiacyi",
+      "name": "Delayed Gratification",
+      "image": "https://balatrowiki.org/images/Delayed_Gratification.png"
+    },
+    {
+      "id": "card_msiscpbslszau",
+      "name": "Devious Joker",
+      "image": "https://balatrowiki.org/images/Devious_Joker.png"
+    },
+    {
+      "id": "card_msiscpbs8q5hi",
+      "name": "Diet Cola",
+      "image": "https://balatrowiki.org/images/Diet_Cola.png"
+    },
+    {
+      "id": "card_msiscpbsobb49",
+      "name": "DNA",
+      "image": "https://balatrowiki.org/images/DNA.png"
+    },
+    {
+      "id": "card_msiscpbs5uta2",
+      "name": "Driver's License",
+      "image": "https://balatrowiki.org/images/Driver%27s_License.png"
+    },
+    {
+      "id": "card_msiscpbskc4vf",
+      "name": "Droll Joker",
+      "image": "https://balatrowiki.org/images/Droll_Joker.png"
+    },
+    {
+      "id": "card_msiscpbssgjnu",
+      "name": "Drunkard",
+      "image": "https://balatrowiki.org/images/Drunkard.png"
+    },
+    {
+      "id": "card_msiscpbs65uys",
+      "name": "Dusk",
+      "image": "https://balatrowiki.org/images/Dusk.png"
+    },
+    {
+      "id": "card_msiscpbskcgpf",
+      "name": "Egg",
+      "image": "https://balatrowiki.org/images/Egg.png"
+    },
+    {
+      "id": "card_msiscpbs2zp3d",
+      "name": "Erosion",
+      "image": "https://balatrowiki.org/images/Erosion.png"
+    },
+    {
+      "id": "card_msiscpbsnsegx",
+      "name": "Even Steven",
+      "image": "https://balatrowiki.org/images/Even_Steven.png"
+    },
+    {
+      "id": "card_msiscpbsd1trl",
+      "name": "Faceless Joker",
+      "image": "https://balatrowiki.org/images/Faceless_Joker.png"
+    },
+    {
+      "id": "card_msiscpbs9qasb",
+      "name": "Fibonacci",
+      "image": "https://balatrowiki.org/images/Fibonacci.png"
+    },
+    {
+      "id": "card_msiscpbst45x2",
+      "name": "Flash Card",
+      "image": "https://balatrowiki.org/images/Flash_Card.png"
+    },
+    {
+      "id": "card_msiscpbsn4dlu",
+      "name": "Flower Pot",
+      "image": "https://balatrowiki.org/images/Flower_Pot.png"
+    },
+    {
+      "id": "card_msiscpbsfd8d0",
+      "name": "Fortune Teller",
+      "image": "https://balatrowiki.org/images/Fortune_Teller.png"
+    },
+    {
+      "id": "card_msiscpbs5ega7",
+      "name": "Four Fingers",
+      "image": "https://balatrowiki.org/images/Four_Fingers.png"
+    },
+    {
+      "id": "card_msiscpbs4j3fn",
+      "name": "Gift Card",
+      "image": "https://balatrowiki.org/images/Gift_Card.png"
+    },
+    {
+      "id": "card_msiscpbssz3io",
+      "name": "Glass Joker",
+      "image": "https://balatrowiki.org/images/Glass_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsx9cle",
+      "name": "Gluttonous Joker",
+      "image": "https://balatrowiki.org/images/Gluttonous_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsumfi0",
+      "name": "Golden Joker",
+      "image": "https://balatrowiki.org/images/Golden_Joker.png"
+    },
+    {
+      "id": "card_msiscpbs3r0s3",
+      "name": "Golden Ticket",
+      "image": "https://balatrowiki.org/images/Golden_Ticket.png"
+    },
+    {
+      "id": "card_msiscpbsi1w67",
+      "name": "Greedy Joker",
+      "image": "https://balatrowiki.org/images/Greedy_Joker.png"
+    },
+    {
+      "id": "card_msiscpbssi6d6",
+      "name": "Green Joker",
+      "image": "https://balatrowiki.org/images/Green_Joker.png"
+    },
+    {
+      "id": "card_msiscpbs1rpul",
+      "name": "Gros Michel",
+      "image": "https://balatrowiki.org/images/Gros_Michel.png"
+    },
+    {
+      "id": "card_msiscpbs7hvo8",
+      "name": "Hack",
+      "image": "https://balatrowiki.org/images/Hack.png"
+    },
+    {
+      "id": "card_msiscpbs6vq9t",
+      "name": "Half Joker",
+      "image": "https://balatrowiki.org/images/Half_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsqk9ik",
+      "name": "Hallucination",
+      "image": "https://balatrowiki.org/images/Hallucination.png"
+    },
+    {
+      "id": "card_msiscpbs24ci9",
+      "name": "Hanging Chad",
+      "image": "https://balatrowiki.org/images/Hanging_Chad.png"
+    },
+    {
+      "id": "card_msiscpbsdb7i3",
+      "name": "Hiker",
+      "image": "https://balatrowiki.org/images/Hiker.png"
+    },
+    {
+      "id": "card_msiscpbsa2di6",
+      "name": "Hit the Road",
+      "image": "https://balatrowiki.org/images/Hit_the_Road.png"
+    },
+    {
+      "id": "card_msiscpbs8rzuo",
+      "name": "Hologram",
+      "image": "https://balatrowiki.org/images/Hologram.gif"
+    },
+    {
+      "id": "card_msiscpbseu2li",
+      "name": "Ice Cream",
+      "image": "https://balatrowiki.org/images/Ice_Cream.png"
+    },
+    {
+      "id": "card_msiscpbs3lfrj",
+      "name": "Invisible Joker",
+      "image": "https://balatrowiki.org/images/Invisible_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsgxx9u",
+      "name": "Joker",
+      "image": "https://balatrowiki.org/images/Joker.png"
+    },
+    {
+      "id": "card_msiscpbsju7ax",
+      "name": "Joker Stencil",
+      "image": "https://balatrowiki.org/images/Joker_Stencil.png"
+    },
+    {
+      "id": "card_msiscpbsmjhk1",
+      "name": "Jolly Joker",
+      "image": "https://balatrowiki.org/images/Jolly_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsqr7xf",
+      "name": "Juggler",
+      "image": "https://balatrowiki.org/images/Juggler.png"
+    },
+    {
+      "id": "card_msiscpbsd6dgy",
+      "name": "Loyalty Card",
+      "image": "https://balatrowiki.org/images/Loyalty_Card.png"
+    },
+    {
+      "id": "card_msiscpbs1p5ao",
+      "name": "Luchador",
+      "image": "https://balatrowiki.org/images/Luchador.png"
+    },
+    {
+      "id": "card_msiscpbsu5xo8",
+      "name": "Lucky Cat",
+      "image": "https://balatrowiki.org/images/Lucky_Cat.png"
+    },
+    {
+      "id": "card_msiscpbsecpl4",
+      "name": "Lusty Joker",
+      "image": "https://balatrowiki.org/images/Lusty_Joker.png"
+    },
+    {
+      "id": "card_msiscpbs0191k",
+      "name": "Mad Joker",
+      "image": "https://balatrowiki.org/images/Mad_Joker.png"
+    },
+    {
+      "id": "card_msiscpbshly23",
+      "name": "Madness",
+      "image": "https://balatrowiki.org/images/Madness.png"
+    },
+    {
+      "id": "card_msiscpbsu0jhe",
+      "name": "Mail-In Rebate",
+      "image": "https://balatrowiki.org/images/Mail-In_Rebate.png"
+    },
+    {
+      "id": "card_msiscpbsjghmu",
+      "name": "Marble Joker",
+      "image": "https://balatrowiki.org/images/Marble_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsytdby",
+      "name": "Matador",
+      "image": "https://balatrowiki.org/images/Matador.png"
+    },
+    {
+      "id": "card_msiscpbstzyns",
+      "name": "Merry Andy",
+      "image": "https://balatrowiki.org/images/Merry_Andy.png"
+    },
+    {
+      "id": "card_msiscpbs4tx3m",
+      "name": "Midas Mask",
+      "image": "https://balatrowiki.org/images/Midas_Mask.png"
+    },
+    {
+      "id": "card_msiscpbsmu00m",
+      "name": "Mime",
+      "image": "https://balatrowiki.org/images/Mime.png"
+    },
+    {
+      "id": "card_msiscpbsj8vwk",
+      "name": "Misprint",
+      "image": "https://balatrowiki.org/images/Misprint.png"
+    },
+    {
+      "id": "card_msiscpbsewj20",
+      "name": "Mr. Bones",
+      "image": "https://balatrowiki.org/images/Mr._Bones.png"
+    },
+    {
+      "id": "card_msiscpbs7ak7i",
+      "name": "Mystic Summit",
+      "image": "https://balatrowiki.org/images/Mystic_Summit.png"
+    },
+    {
+      "id": "card_msiscpbshr3wk",
+      "name": "Obelisk",
+      "image": "https://balatrowiki.org/images/Obelisk.png"
+    },
+    {
+      "id": "card_msiscpbsondqf",
+      "name": "Odd Todd",
+      "image": "https://balatrowiki.org/images/Odd_Todd.png"
+    },
+    {
+      "id": "card_msiscpbsxihtt",
+      "name": "Onyx Agate",
+      "image": "https://balatrowiki.org/images/Onyx_Agate.png"
+    },
+    {
+      "id": "card_msiscpbsucvkh",
+      "name": "Oops! All 6s",
+      "image": "https://balatrowiki.org/images/Oops%21_All_6s.png"
+    },
+    {
+      "id": "card_msiscpbs4l0vg",
+      "name": "Pareidolia",
+      "image": "https://balatrowiki.org/images/Pareidolia.png"
+    },
+    {
+      "id": "card_msiscpbsd1z56",
+      "name": "Perkeo",
+      "image": "https://balatrowiki.org/images/Perkeo.png"
+    },
+    {
+      "id": "card_msiscpbsjq18f",
+      "name": "Photograph",
+      "image": "https://balatrowiki.org/images/Photograph.png"
+    },
+    {
+      "id": "card_msiscpbs4uj2k",
+      "name": "Popcorn",
+      "image": "https://balatrowiki.org/images/Popcorn.png"
+    },
+    {
+      "id": "card_msiscpbscuwfn",
+      "name": "Raised Fist",
+      "image": "https://balatrowiki.org/images/Raised_Fist.png"
+    },
+    {
+      "id": "card_msiscpbsz6up3",
+      "name": "Ramen",
+      "image": "https://balatrowiki.org/images/Ramen.png"
+    },
+    {
+      "id": "card_msiscpbsnrkgx",
+      "name": "Red Card",
+      "image": "https://balatrowiki.org/images/Red_Card.png"
+    },
+    {
+      "id": "card_msiscpbs0s7y0",
+      "name": "Reserved Parking",
+      "image": "https://balatrowiki.org/images/Reserved_Parking.png"
+    },
+    {
+      "id": "card_msiscpbsroqop",
+      "name": "Ride the Bus",
+      "image": "https://balatrowiki.org/images/Ride_the_Bus.png"
+    },
+    {
+      "id": "card_msiscpbsxxpao",
+      "name": "Riff-Raff",
+      "image": "https://balatrowiki.org/images/Riff-Raff.png"
+    },
+    {
+      "id": "card_msiscpbsx8m3y",
+      "name": "Rocket",
+      "image": "https://balatrowiki.org/images/Rocket.png"
+    },
+    {
+      "id": "card_msiscpbsg6mmz",
+      "name": "Rough Gem",
+      "image": "https://balatrowiki.org/images/Rough_Gem.png"
+    },
+    {
+      "id": "card_msiscpbsms15q",
+      "name": "Runner",
+      "image": "https://balatrowiki.org/images/Runner.png"
+    },
+    {
+      "id": "card_msiscpbssj9d5",
+      "name": "Satellite",
+      "image": "https://balatrowiki.org/images/Satellite.png"
+    },
+    {
+      "id": "card_msiscpbskgxh8",
+      "name": "Scary Face",
+      "image": "https://balatrowiki.org/images/Scary_Face.png"
+    },
+    {
+      "id": "card_msiscpbs41ued",
+      "name": "Scholar",
+      "image": "https://balatrowiki.org/images/Scholar.png"
+    },
+    {
+      "id": "card_msiscpbslv76m",
+      "name": "Seeing Double",
+      "image": "https://balatrowiki.org/images/Seeing_Double.png"
+    },
+    {
+      "id": "card_msiscpbsv904u",
+      "name": "Seltzer",
+      "image": "https://balatrowiki.org/images/Seltzer.png"
+    },
+    {
+      "id": "card_msiscpbs0wupx",
+      "name": "Shoot the Moon",
+      "image": "https://balatrowiki.org/images/Shoot_the_Moon.png"
+    },
+    {
+      "id": "card_msiscpbs4wrpr",
+      "name": "Shortcut",
+      "image": "https://balatrowiki.org/images/Shortcut.png"
+    },
+    {
+      "id": "card_msiscpbslrpy5",
+      "name": "Showman",
+      "image": "https://balatrowiki.org/images/Showman.png"
+    },
+    {
+      "id": "card_msiscpbsbv9qt",
+      "name": "Sixth Sense",
+      "image": "https://balatrowiki.org/images/Sixth_Sense.png"
+    },
+    {
+      "id": "card_msiscpbsltg7r",
+      "name": "Sly Joker",
+      "image": "https://balatrowiki.org/images/Sly_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsm6j9y",
+      "name": "Smeared Joker",
+      "image": "https://balatrowiki.org/images/Smeared_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsai1us",
+      "name": "Smiley Face",
+      "image": "https://balatrowiki.org/images/Smiley_Face.png"
+    },
+    {
+      "id": "card_msiscpbs2rntu",
+      "name": "Sock and Buskin",
+      "image": "https://balatrowiki.org/images/Sock_and_Buskin.png"
+    },
+    {
+      "id": "card_msiscpbsqrgfp",
+      "name": "Space Joker",
+      "image": "https://balatrowiki.org/images/Space_Joker.png"
+    },
+    {
+      "id": "card_msiscpbssdzcp",
+      "name": "Spare Trousers",
+      "image": "https://balatrowiki.org/images/Spare_Trousers.png"
+    },
+    {
+      "id": "card_msiscpbs3ajke",
+      "name": "Splash",
+      "image": "https://balatrowiki.org/images/Splash.png"
+    },
+    {
+      "id": "card_msiscpbs0zohs",
+      "name": "Square Joker",
+      "image": "https://balatrowiki.org/images/Square_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsbk2wf",
+      "name": "Steel Joker",
+      "image": "https://balatrowiki.org/images/Steel_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsnzgon",
+      "name": "Stone Joker",
+      "image": "https://balatrowiki.org/images/Stone_Joker.png"
+    },
+    {
+      "id": "card_msiscpbs4i5pt",
+      "name": "Stuntman",
+      "image": "https://balatrowiki.org/images/Stuntman.png"
+    },
+    {
+      "id": "card_msiscpbs4vgan",
+      "name": "Supernova",
+      "image": "https://balatrowiki.org/images/Supernova.png"
+    },
+    {
+      "id": "card_msiscpbsbmjo3",
+      "name": "Superposition",
+      "image": "https://balatrowiki.org/images/Superposition.png"
+    },
+    {
+      "id": "card_msiscpbs1g68a",
+      "name": "Swashbuckler",
+      "image": "https://balatrowiki.org/images/Swashbuckler.png"
+    },
+    {
+      "id": "card_msiscpbsmxybh",
+      "name": "Séance",
+      "image": "https://balatrowiki.org/images/S%C3%A9ance.png"
+    },
+    {
+      "id": "card_msiscpbsntm8j",
+      "name": "The Duo",
+      "image": "https://balatrowiki.org/images/The_Duo.png"
+    },
+    {
+      "id": "card_msiscpbsdjo27",
+      "name": "The Family",
+      "image": "https://balatrowiki.org/images/The_Family.png"
+    },
+    {
+      "id": "card_msiscpbsjdfqp",
+      "name": "The Idol",
+      "image": "https://balatrowiki.org/images/The_Idol.png"
+    },
+    {
+      "id": "card_msiscpbsa7l37",
+      "name": "The Order",
+      "image": "https://balatrowiki.org/images/The_Order.png"
+    },
+    {
+      "id": "card_msiscpbszv1a7",
+      "name": "The Tribe",
+      "image": "https://balatrowiki.org/images/The_Tribe.png"
+    },
+    {
+      "id": "card_msiscpbs675i1",
+      "name": "The Trio",
+      "image": "https://balatrowiki.org/images/The_Trio.png"
+    },
+    {
+      "id": "card_msiscpbsgz0fd",
+      "name": "Throwback",
+      "image": "https://balatrowiki.org/images/Throwback.png"
+    },
+    {
+      "id": "card_msiscpbs3sha7",
+      "name": "To Do List",
+      "image": "https://balatrowiki.org/images/To_Do_List.png"
+    },
+    {
+      "id": "card_msiscpbstwo04",
+      "name": "To the Moon",
+      "image": "https://balatrowiki.org/images/To_the_Moon.png"
+    },
+    {
+      "id": "card_msiscpbstlpbm",
+      "name": "Trading Card",
+      "image": "https://balatrowiki.org/images/Trading_Card.png"
+    },
+    {
+      "id": "card_msiscpbs3ykh5",
+      "name": "Triboulet",
+      "image": "https://balatrowiki.org/images/Triboulet.png"
+    },
+    {
+      "id": "card_msiscpbskckv9",
+      "name": "Troubadour",
+      "image": "https://balatrowiki.org/images/Troubadour.png"
+    },
+    {
+      "id": "card_msiscpbsorjnr",
+      "name": "Turtle Bean",
+      "image": "https://balatrowiki.org/images/Turtle_Bean.png"
+    },
+    {
+      "id": "card_msiscpbsresss",
+      "name": "Vagabond",
+      "image": "https://balatrowiki.org/images/Vagabond.png"
+    },
+    {
+      "id": "card_msiscpbs7736o",
+      "name": "Vampire",
+      "image": "https://balatrowiki.org/images/Vampire.png"
+    },
+    {
+      "id": "card_msiscpbsa1wrb",
+      "name": "Walkie Talkie",
+      "image": "https://balatrowiki.org/images/Walkie_Talkie.png"
+    },
+    {
+      "id": "card_msiscpbsqymho",
+      "name": "Wee Joker",
+      "image": "https://balatrowiki.org/images/Wee_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsyclvm",
+      "name": "Wily Joker",
+      "image": "https://balatrowiki.org/images/Wily_Joker.png"
+    },
+    {
+      "id": "card_msiscpbsuonvv",
+      "name": "Wrathful Joker",
+      "image": "https://balatrowiki.org/images/Wrathful_Joker.png"
+    },
+    {
+      "id": "card_msiscpbs131ul",
+      "name": "Yorick",
+      "image": "https://balatrowiki.org/images/Yorick.png"
+    },
+    {
+      "id": "card_msiscpbsepkmg",
+      "name": "Zany Joker",
+      "image": "https://balatrowiki.org/images/Zany_Joker.png"
+    }
+  ]
+}
