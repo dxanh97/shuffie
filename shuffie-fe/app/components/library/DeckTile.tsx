@@ -20,7 +20,9 @@ export function DeckTile({ deck, onOpen }: DeckTileProps) {
         title={playable ? `Play ${deck.name}` : `${deck.name} is empty — add cards`}
         className="focus-visible:outline-gold flex min-w-0 flex-1 flex-col gap-[5px] rounded-lg px-4 pt-3.5 pb-[15px] focus-visible:outline-3 focus-visible:outline-offset-2"
       >
-        <span className="text-xl leading-tight font-black break-words">{deck.name}</span>
+        <span className="text-xl leading-tight font-black break-words">
+          {deck.name}
+        </span>
         <span className="text-cream/55 text-xs font-bold">{cardCount(deck.count)}</span>
       </Link>
 

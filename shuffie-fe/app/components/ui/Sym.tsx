@@ -1,4 +1,5 @@
 import { useIconFont } from "~/hooks/useIconFont";
+import clsx from "clsx";
 
 interface SymProps {
   /** Material Symbols ligature name, e.g. "arrow_back". */
@@ -16,7 +17,7 @@ export function Sym({ name, size = 20, fallback, className }: SymProps) {
 
   if (!usable) {
     return fallback ? (
-      <span className={`leading-none ${className ?? ""}`} style={{ fontSize: size }}>
+      <span className={clsx("leading-none", className)} style={{ fontSize: size }}>
         {fallback}
       </span>
     ) : (
@@ -27,7 +28,7 @@ export function Sym({ name, size = 20, fallback, className }: SymProps) {
 
   return (
     <span
-      className={`msym ${className ?? ""}`}
+      className={clsx("msym", className)}
       style={{ fontSize: size }}
       aria-hidden="true"
     >

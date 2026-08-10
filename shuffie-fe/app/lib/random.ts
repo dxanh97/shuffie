@@ -1,5 +1,6 @@
-export const uid = (prefix: string): string =>
-  `${prefix}_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
+import { nanoid } from "nanoid";
+
+export const uid = (prefix: string): string => `${prefix}_${nanoid(12)}`;
 
 /** Stable 0..1 noise from a string, so a card always leans the same way. */
 export const hash01 = (seed: string): number => {

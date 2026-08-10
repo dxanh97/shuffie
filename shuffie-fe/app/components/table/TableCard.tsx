@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import clsx from "clsx";
 
 import { CardBack, CardFace } from "~/components/card";
 import { REF_W } from "~/lib/constants";
@@ -70,9 +71,10 @@ export function TableCard({
       }}
     >
       <div
-        className={`h-full w-full transition-shadow duration-200 ${
-          swaying ? "motion-safe:animate-sway" : ""
-        }`}
+        className={clsx(
+          "h-full w-full transition-shadow duration-200",
+          swaying && "motion-safe:animate-sway",
+        )}
         style={
           {
             perspective: 900 * renderScale,
@@ -103,9 +105,10 @@ export function TableCard({
           }
           onMouseEnter={selectable ? () => onHover?.(true) : undefined}
           onMouseLeave={onHover ? () => onHover(false) : undefined}
-          className={`card-ring relative h-full w-full transform-3d outline-none ${
-            onActivate ? "cursor-pointer" : "cursor-default"
-          }`}
+          className={clsx(
+            "card-ring relative h-full w-full outline-none transform-3d",
+            onActivate ? "cursor-pointer" : "cursor-default",
+          )}
           style={{
             transform: `rotateY(${placement.up ? 0 : 180}deg)`,
             transition: `transform ${motion.t}s var(--ease-glide) ${motion.d}s`,

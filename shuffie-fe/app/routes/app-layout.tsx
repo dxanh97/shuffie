@@ -1,4 +1,7 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Outlet, useMatches } from "react-router";
+import clsx from "clsx";
+import { useState } from "react";
 
 import { AppHeader } from "~/components/layout/AppHeader";
 import { FeltBackdrop } from "~/components/layout/FeltBackdrop";
@@ -19,9 +22,11 @@ function AppShell() {
 
   return (
     <div
-      className={`text-cream relative flex w-full flex-col font-sans ${FELT} ${
-        fullscreen ? "h-screen overflow-hidden" : "min-h-screen overflow-auto"
-      }`}
+      className={clsx(
+        "text-cream relative flex w-full flex-col font-sans",
+        FELT,
+        fullscreen ? "h-screen overflow-hidden" : "min-h-screen overflow-auto",
+      )}
     >
       <FeltBackdrop />
       <AppHeader />
@@ -33,11 +38,26 @@ function AppShell() {
 
 /** Wraps every screen in the session-wide deck library and sound settings. */
 export default function AppLayout() {
+  const [client] = useState(
+    () =>
+      new QueryClient({
+        defaultOptions: {
+          queries: {
+            staleTime: Infinity,
+            refetchOnWindowFocus: false,
+            retry: false,
+          },
+        },
+      }),
+  );
+
   return (
-    <SoundProvider>
-      <DeckLibraryProvider>
-        <AppShell />
-      </DeckLibraryProvider>
-    </SoundProvider>
+    <QueryClientProvider client={client}>
+      <SoundProvider>
+        <DeckLibraryProvider>
+          <AppShell />
+        </DeckLibraryProvider>
+      </SoundProvider>
+    </QueryClientProvider>
   );
 }

@@ -2,27 +2,115 @@
   "id": "deck_tarot_major_arcana",
   "name": "Balatro Tarot",
   "cards": [
-    { "id": "card_tarot_the_fool", "name": "The Fool", "image": "https://balatrowiki.org/images/The_Fool.png" },
-    { "id": "card_tarot_the_magician", "name": "The Magician", "image": "https://balatrowiki.org/images/The_Magician.png" },
-    { "id": "card_tarot_the_high_priestess", "name": "The High Priestess", "image": "https://balatrowiki.org/images/The_High_Priestess.png" },
-    { "id": "card_tarot_the_empress", "name": "The Empress", "image": "https://balatrowiki.org/images/The_Empress.png" },
-    { "id": "card_tarot_the_emperor", "name": "The Emperor", "image": "https://balatrowiki.org/images/The_Emperor.png" },
-    { "id": "card_tarot_the_hierophant", "name": "The Hierophant", "image": "https://balatrowiki.org/images/The_Hierophant.png" },
-    { "id": "card_tarot_the_lovers", "name": "The Lovers", "image": "https://balatrowiki.org/images/The_Lovers.png" },
-    { "id": "card_tarot_the_chariot", "name": "The Chariot", "image": "https://balatrowiki.org/images/The_Chariot.png" },
-    { "id": "card_tarot_justice", "name": "Justice", "image": "https://balatrowiki.org/images/Justice.png" },
-    { "id": "card_tarot_the_hermit", "name": "The Hermit", "image": "https://balatrowiki.org/images/The_Hermit.png" },
-    { "id": "card_tarot_wheel_of_fortune", "name": "The Wheel of Fortune", "image": "https://balatrowiki.org/images/The_Wheel_of_Fortune.png" },
-    { "id": "card_tarot_strength", "name": "Strength", "image": "https://balatrowiki.org/images/Strength.png" },
-    { "id": "card_tarot_the_hanged_man", "name": "The Hanged Man", "image": "https://balatrowiki.org/images/The_Hanged_Man.png" },
-    { "id": "card_tarot_death", "name": "Death", "image": "https://balatrowiki.org/images/Death.png" },
-    { "id": "card_tarot_temperance", "name": "Temperance", "image": "https://balatrowiki.org/images/Temperance.png" },
-    { "id": "card_tarot_the_devil", "name": "The Devil", "image": "https://balatrowiki.org/images/The_Devil.png" },
-    { "id": "card_tarot_the_tower", "name": "The Tower", "image": "https://balatrowiki.org/images/The_Tower.png" },
-    { "id": "card_tarot_the_star", "name": "The Star", "image": "https://balatrowiki.org/images/The_Star.png" },
-    { "id": "card_tarot_the_moon", "name": "The Moon", "image": "https://balatrowiki.org/images/The_Moon.png" },
-    { "id": "card_tarot_the_sun", "name": "The Sun", "image": "https://balatrowiki.org/images/The_Sun.png" },
-    { "id": "card_tarot_judgement", "name": "Judgement", "image": "https://balatrowiki.org/images/Judgement.png" },
-    { "id": "card_tarot_the_world", "name": "The World", "image": "https://balatrowiki.org/images/The_World.png" }
+    {
+      "id": "card_tarot_the_fool",
+      "name": "The Fool",
+      "image": "https://balatrowiki.org/images/The_Fool.png"
+    },
+    {
+      "id": "card_tarot_the_magician",
+      "name": "The Magician",
+      "image": "https://balatrowiki.org/images/The_Magician.png"
+    },
+    {
+      "id": "card_tarot_the_high_priestess",
+      "name": "The High Priestess",
+      "image": "https://balatrowiki.org/images/The_High_Priestess.png"
+    },
+    {
+      "id": "card_tarot_the_empress",
+      "name": "The Empress",
+      "image": "https://balatrowiki.org/images/The_Empress.png"
+    },
+    {
+      "id": "card_tarot_the_emperor",
+      "name": "The Emperor",
+      "image": "https://balatrowiki.org/images/The_Emperor.png"
+    },
+    {
+      "id": "card_tarot_the_hierophant",
+      "name": "The Hierophant",
+      "image": "https://balatrowiki.org/images/The_Hierophant.png"
+    },
+    {
+      "id": "card_tarot_the_lovers",
+      "name": "The Lovers",
+      "image": "https://balatrowiki.org/images/The_Lovers.png"
+    },
+    {
+      "id": "card_tarot_the_chariot",
+      "name": "The Chariot",
+      "image": "https://balatrowiki.org/images/The_Chariot.png"
+    },
+    {
+      "id": "card_tarot_justice",
+      "name": "Justice",
+      "image": "https://balatrowiki.org/images/Justice.png"
+    },
+    {
+      "id": "card_tarot_the_hermit",
+      "name": "The Hermit",
+      "image": "https://balatrowiki.org/images/The_Hermit.png"
+    },
+    {
+      "id": "card_tarot_wheel_of_fortune",
+      "name": "The Wheel of Fortune",
+      "image": "https://balatrowiki.org/images/The_Wheel_of_Fortune.png"
+    },
+    {
+      "id": "card_tarot_strength",
+      "name": "Strength",
+      "image": "https://balatrowiki.org/images/Strength.png"
+    },
+    {
+      "id": "card_tarot_the_hanged_man",
+      "name": "The Hanged Man",
+      "image": "https://balatrowiki.org/images/The_Hanged_Man.png"
+    },
+    {
+      "id": "card_tarot_death",
+      "name": "Death",
+      "image": "https://balatrowiki.org/images/Death.png"
+    },
+    {
+      "id": "card_tarot_temperance",
+      "name": "Temperance",
+      "image": "https://balatrowiki.org/images/Temperance.png"
+    },
+    {
+      "id": "card_tarot_the_devil",
+      "name": "The Devil",
+      "image": "https://balatrowiki.org/images/The_Devil.png"
+    },
+    {
+      "id": "card_tarot_the_tower",
+      "name": "The Tower",
+      "image": "https://balatrowiki.org/images/The_Tower.png"
+    },
+    {
+      "id": "card_tarot_the_star",
+      "name": "The Star",
+      "image": "https://balatrowiki.org/images/The_Star.png"
+    },
+    {
+      "id": "card_tarot_the_moon",
+      "name": "The Moon",
+      "image": "https://balatrowiki.org/images/The_Moon.png"
+    },
+    {
+      "id": "card_tarot_the_sun",
+      "name": "The Sun",
+      "image": "https://balatrowiki.org/images/The_Sun.png"
+    },
+    {
+      "id": "card_tarot_judgement",
+      "name": "Judgement",
+      "image": "https://balatrowiki.org/images/Judgement.png"
+    },
+    {
+      "id": "card_tarot_the_world",
+      "name": "The World",
+      "image": "https://balatrowiki.org/images/The_World.png"
+    }
   ]
 }

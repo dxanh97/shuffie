@@ -13,11 +13,11 @@ export function CardBack({ width }: { width: number }) {
 
   return (
     <div
-      className="absolute inset-0 box-border rotate-y-180 bg-card-rim backface-hidden"
+      className="bg-card-rim absolute inset-0 box-border rotate-y-180 backface-hidden"
       style={{ borderRadius: 20 * k, padding: 7 * k }}
     >
       <div
-        className="box-border h-full w-full border-card-line bg-card-face"
+        className="border-card-line bg-card-face box-border h-full w-full"
         style={{
           borderRadius: 14 * k,
           borderWidth: Math.max(1, 3 * k),
@@ -25,7 +25,7 @@ export function CardBack({ width }: { width: number }) {
         }}
       >
         <div
-          className="h-full w-full overflow-hidden bg-card-well"
+          className="bg-card-well h-full w-full overflow-hidden"
           style={{
             borderRadius: 8 * k,
             boxShadow: `inset 0 0 0 ${Math.max(1, 2 * k)}px rgb(0 0 0 / 0.55)`,

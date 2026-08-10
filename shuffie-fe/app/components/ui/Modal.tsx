@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import clsx from "clsx";
 import type { ReactNode } from "react";
 
 export type ModalSize = "sm" | "md" | "lg";
@@ -36,7 +37,10 @@ export function Modal({ children, onClose, size = "md" }: ModalProps) {
       <div
         role="dialog"
         aria-modal="true"
-        className={`border-ink bg-panel shadow-modal relative m-auto w-full rounded-[14px] border-3 p-[18px] ${SIZES[size]}`}
+        className={clsx(
+          "border-ink bg-panel shadow-modal relative m-auto w-full rounded-[14px] border-3 p-[18px]",
+          SIZES[size],
+        )}
       >
         {children}
       </div>

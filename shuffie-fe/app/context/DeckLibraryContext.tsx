@@ -1,11 +1,11 @@
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   createContext,
   useCallback,
   useContext,
-  useEffect,
   useMemo,
-  useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import type { ReactNode } from "react";
 
@@ -25,15 +25,41 @@ import type { Deck, DeckSummary } from "~/types";
 type LibraryStatus = "loading" | "ready";
 type DeckStatus = "loading" | "ready" | "missing";
 
+const indexKey = ["decks", "index"] as const;
+const deckKey = (id: string) => ["decks", id] as const;
+
+const STORAGE_WARNING =
+  "Storage is unavailable, so decks will only last for this session.";
+
+/* Which storage tier we landed on is decided once, on first use, and cannot
+   change afterwards — hence a subscription that never fires. Reading it through
+   useSyncExternalStore keeps the server render (which assumes durable, so no
+   banner flashes) separate from the client's real answer. */
+const neverChanges = () => () => undefined;
+const assumeDurable = () => true;
+
+/**
+ * Reads the index, seeding the starter decks the first time there is none.
+ * This is the seam a real backend slots into: swap the storage calls for
+ * fetches and nothing above this line changes.
+ */
+async function fetchIndex(): Promise<DeckSummary[]> {
+  const existing = await loadIndex();
+  if (existing) return existing;
+
+  const seeds = seedDecks();
+  await Promise.all(seeds.map((seed) => saveDeck(seed)));
+  const index = seeds.map(summarize);
+  await saveIndex(index);
+  return index;
+}
+
 interface DeckLibraryValue {
   status: LibraryStatus;
   decks: DeckSummary[];
-  /** Decks read in full. A null entry means the deck is not in storage. */
-  loaded: Record<string, Deck | null | undefined>;
   saving: boolean;
   notice: string;
   setNotice: (message: string) => void;
-  ensureDeck: (id: string) => void;
   createDeck: (name: string) => Promise<Deck>;
   updateDeck: (deck: Deck) => Promise<void>;
   removeDeck: (id: string) => Promise<void>;
@@ -42,131 +68,91 @@ interface DeckLibraryValue {
 const DeckLibraryContext = createContext<DeckLibraryValue | null>(null);
 
 /**
- * Holds the deck library for the whole session. Storage is client-only, so
- * this hydrates on mount rather than through a route loader; screens render a
- * loading state until it is ready.
+ * The deck library for the whole session. The query cache holds the decks, so
+ * there is no hand-rolled cache, request de-duplication or ref juggling to keep
+ * async writes reading fresh state.
  */
 export function DeckLibraryProvider({ children }: { children: ReactNode }) {
-  const [status, setStatus] = useState<LibraryStatus>("loading");
-  const [decks, setDecks] = useState<DeckSummary[]>([]);
-  const [loaded, setLoaded] = useState<Record<string, Deck | null | undefined>>({});
-  const [saving, setSaving] = useState(false);
-  const [notice, setNotice] = useState("");
+  const client = useQueryClient();
+  const index = useQuery({ queryKey: indexKey, queryFn: fetchIndex });
 
-  /* the index is read back inside async writes, where state would be stale */
-  const indexRef = useRef<DeckSummary[]>([]);
-  const inFlight = useRef(new Set<string>());
-  const bootstrapped = useRef(false);
+  const durable = useSyncExternalStore(neverChanges, isDurable, assumeDurable);
+  const [error, setError] = useState("");
+  const [warningDismissed, setWarningDismissed] = useState(false);
 
-  const writeIndex = useCallback(async (next: DeckSummary[]) => {
-    indexRef.current = next;
-    setDecks(next);
-    await saveIndex(next);
+  /* the storage warning is derived rather than stored, so it needs no effect to
+     put it there; dismissing any notice also retires it */
+  const notice = error || (!durable && !warningDismissed ? STORAGE_WARNING : "");
+  const setNotice = useCallback((message: string) => {
+    setError(message);
+    if (!message) setWarningDismissed(true);
   }, []);
 
-  /* first load: read the index, seeding a starter deck when there is none */
-  useEffect(() => {
-    if (bootstrapped.current) return;
-    bootstrapped.current = true;
-    let alive = true;
+  const readIndex = () => client.getQueryData<DeckSummary[]>(indexKey) ?? [];
 
-    void (async () => {
-      let index = await loadIndex();
-      if (!index) {
-        const seeds = seedDecks();
-        const seedPromises = seeds.map((seed) => saveDeck(seed));
-        await Promise.all(seedPromises);
-        index = seeds.map(summarize);
-        await saveIndex(index);
-      }
-      if (!alive) return;
-      indexRef.current = index;
-      setDecks(index);
-      setStatus("ready");
-      if (!isDurable()) {
-        setNotice("Storage is unavailable, so decks will only last for this session.");
-      }
-    })();
-
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  const ensureDeck = useCallback((id: string) => {
-    if (inFlight.current.has(id)) return;
-    inFlight.current.add(id);
-    void (async () => {
-      const deck = await loadDeck(id);
-      setLoaded((prev) => (id in prev ? prev : { ...prev, [id]: deck }));
-    })();
-  }, []);
-
-  const createDeck = useCallback(
-    async (name: string) => {
+  const create = useMutation({
+    mutationFn: async (name: string) => {
       const deck = emptyDeck(name);
-      const ok = await saveDeck(deck);
-      if (!ok) setNotice("That deck could not be saved.");
-      setLoaded((prev) => ({ ...prev, [deck.id]: deck }));
-      await writeIndex([...indexRef.current, summarize(deck)]);
+      if (!(await saveDeck(deck))) {
+        /* non-fatal: the deck is usable from cache for the rest of the session */
+        setNotice("That deck could not be saved.");
+      }
+      const next = [...readIndex(), summarize(deck)];
+      await saveIndex(next);
+      client.setQueryData(deckKey(deck.id), deck);
+      client.setQueryData(indexKey, next);
       return deck;
     },
-    [writeIndex],
-  );
+  });
 
-  const updateDeck = useCallback(
-    async (deck: Deck) => {
-      /* optimistic, so editing stays responsive while the write lands */
-      setLoaded((prev) => ({ ...prev, [deck.id]: deck }));
-      setSaving(true);
-      const ok = await saveDeck(deck);
-      if (!ok) {
-        setNotice(
+  const update = useMutation({
+    /* the cache moves first so editing stays responsive, then the write
+       persists whatever the cache now holds */
+    onMutate: (deck: Deck) => {
+      client.setQueryData(deckKey(deck.id), deck);
+      client.setQueryData<DeckSummary[]>(indexKey, (prev) =>
+        (prev ?? []).map((d) => (d.id === deck.id ? summarize(deck) : d)),
+      );
+    },
+    mutationFn: async (deck: Deck) => {
+      if (!(await saveDeck(deck))) {
+        throw new Error(
           "That change could not be saved — the deck may be over the storage limit.",
         );
       }
-      await writeIndex(
-        indexRef.current.map((d) => (d.id === deck.id ? summarize(deck) : d)),
-      );
-      setSaving(false);
+      await saveIndex(readIndex());
     },
-    [writeIndex],
-  );
+    onError: (error: Error) => setNotice(error.message),
+  });
 
-  const removeDeck = useCallback(
-    async (id: string) => {
-      await deleteDeck(id);
-      inFlight.current.delete(id);
-      setLoaded(({ [id]: _removed, ...rest }) => rest);
-      await writeIndex(indexRef.current.filter((d) => d.id !== id));
+  const remove = useMutation({
+    onMutate: (id: string) => {
+      client.setQueryData<DeckSummary[]>(indexKey, (prev) =>
+        (prev ?? []).filter((d) => d.id !== id),
+      );
+      client.removeQueries({ queryKey: deckKey(id) });
     },
-    [writeIndex],
-  );
+    mutationFn: async (id: string) => {
+      await deleteDeck(id);
+      await saveIndex(readIndex());
+    },
+    onError: (error: Error) => setNotice(error.message),
+  });
 
   const value = useMemo<DeckLibraryValue>(
     () => ({
-      status,
-      decks,
-      loaded,
-      saving,
+      status: index.isPending ? "loading" : "ready",
+      decks: index.data ?? [],
+      saving: update.isPending,
       notice,
       setNotice,
-      ensureDeck,
-      createDeck,
-      updateDeck,
-      removeDeck,
+      createDeck: (name) => create.mutateAsync(name),
+      /* callers fire these and forget; onError has already told the user, so
+         the rejection is swallowed rather than left unhandled */
+      updateDeck: (deck) => update.mutateAsync(deck).catch(() => undefined),
+      removeDeck: (id) => remove.mutateAsync(id).catch(() => undefined),
     }),
-    [
-      status,
-      decks,
-      loaded,
-      saving,
-      notice,
-      ensureDeck,
-      createDeck,
-      updateDeck,
-      removeDeck,
-    ],
+    [index.isPending, index.data, notice, setNotice, create, update, remove],
   );
 
   return <DeckLibraryContext value={value}>{children}</DeckLibraryContext>;
@@ -180,15 +166,15 @@ export function useDeckLibrary(): DeckLibraryValue {
   return value;
 }
 
-/** Loads one deck in full, on demand. */
+/** Loads one deck in full, on demand. Concurrent callers share one read. */
 export function useDeck(deckId: string): { deck: Deck | null; status: DeckStatus } {
-  const { loaded, ensureDeck } = useDeckLibrary();
+  const query = useQuery({
+    queryKey: deckKey(deckId),
+    queryFn: () => loadDeck(deckId),
+  });
 
-  useEffect(() => {
-    ensureDeck(deckId);
-  }, [deckId, ensureDeck]);
-
-  const entry = loaded[deckId];
-  if (entry === undefined) return { deck: null, status: "loading" };
-  return entry ? { deck: entry, status: "ready" } : { deck: null, status: "missing" };
+  if (query.isPending) return { deck: null, status: "loading" };
+  return query.data
+    ? { deck: query.data, status: "ready" }
+    : { deck: null, status: "missing" };
 }

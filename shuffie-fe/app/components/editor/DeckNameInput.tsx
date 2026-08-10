@@ -37,7 +37,7 @@ export function DeckNameInput({ name, onRename }: DeckNameInputProps) {
         if (e.key === "Enter") e.currentTarget.blur();
         if (e.key === "Escape") setDraft(name);
       }}
-      className="border-ink bg-panel-deep text-cream focus-visible:outline-gold w-[200px] rounded-[10px] border-3 px-2.5 py-1.5 mt-1 text-[17px] font-black tracking-[-0.01em] outline-none focus-visible:outline-3 focus-visible:outline-offset-2"
+      className="border-ink bg-panel-deep text-cream focus-visible:outline-gold mt-1 w-[200px] rounded-[10px] border-3 px-2.5 py-1.5 text-[17px] font-black tracking-[-0.01em] outline-none focus-visible:outline-3 focus-visible:outline-offset-2"
     />
   );
 }

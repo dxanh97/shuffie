@@ -1,3 +1,5 @@
+import clsx from "clsx";
+
 interface CountBadgeProps {
   count: number;
   tone: "accent" | "danger";
@@ -17,7 +19,11 @@ export function CountBadge({ count, tone, bump = 0, label }: CountBadgeProps) {
       key={bump}
       title={label}
       aria-label={`${label}: ${count}`}
-      className={`px-2.5 pt-px pb-[3px] text-center text-lg leading-tight font-black ${TONES[tone]} ${bump ? "motion-safe:animate-bump" : ""}`}
+      className={clsx(
+        "px-2.5 pt-px pb-[3px] text-center text-lg leading-tight font-black",
+        TONES[tone],
+        bump && "motion-safe:animate-bump",
+      )}
     >
       {count}
     </div>
