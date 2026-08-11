@@ -115,7 +115,11 @@ export function TableCard({
             borderRadius: 20 * k,
           }}
         >
-          <CardFace card={card} width={renderW} />
+          <CardFace
+            card={card}
+            width={renderW}
+            plain={lightweight && !placement.focused}
+          />
           <CardBack width={renderW} />
         </div>
       </div>
