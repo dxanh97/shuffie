@@ -112,7 +112,8 @@ export function CardTable({ deck }: { deck: Deck }) {
       </div>
 
       <FocusScrim
-        active={sel !== null || viewing}
+        active={sel !== null || viewing || engine.dimming}
+        dismissible={sel !== null || viewing}
         onDismiss={viewing ? engine.closePile : engine.returnCard}
       />
 

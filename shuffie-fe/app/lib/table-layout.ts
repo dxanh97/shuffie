@@ -50,8 +50,8 @@ export function computeGeometry({ w, h }: StageBox): Geometry {
   };
 }
 
-/** Fallback for a card that is mid-flight and belongs to no pile yet. */
 const LOOSE_CARD: Placement = { x: 0, y: 0, r: 0, s: 1, up: false, z: 500 };
+const PILE_LIFT = 1200;
 
 export interface PlacementInput {
   /** Face down at the draw pile, top of the stack first. */
@@ -66,6 +66,8 @@ export interface PlacementInput {
   hover: string | null;
   /** True while the discard pile is spread open for inspection. */
   viewing: boolean;
+  /** True while it is folding back up — open no longer, but still travelling. */
+  collapsing: boolean;
   /** Mid-flight positions, which win over everything else. */
   overrides: Record<string, Partial<Placement>>;
   geo: Geometry;
@@ -79,6 +81,7 @@ export function computePlacements({
   sel,
   hover,
   viewing,
+  collapsing,
   overrides,
   geo,
 }: PlacementInput): PlacementMap {
@@ -104,8 +107,8 @@ export function computePlacements({
       y: pileY - k * 0.85,
       r: jitter(id, 6),
       s: 1,
+      z: (collapsing ? PILE_LIFT : 100) + i,
       up: true,
-      z: 100 + i,
     };
   });
 
@@ -193,7 +196,7 @@ function spreadPile(pile: string[], geo: Geometry): PlacementMap {
       r: jitter(id, 2.2),
       s: scale,
       up: true,
-      z: 1200 + i,
+      z: PILE_LIFT + i,
     };
   });
   return placements;

@@ -14,7 +14,15 @@ const DEFAULT_MOTION: Motion = { d: 0, t: 0.4, e: EASE_BACK };
 
 const SWAY_LIMIT = 24;
 
-/** Give every id in `list` the same kind of motion. */
+const PILE_SWEEP = { open: 0.62, close: 0.5 };
+const PILE_STEP = { open: 0.016, close: 0.012 };
+const PILE_TRAVEL = { open: 0.46, close: 0.4 };
+const PILE_SETTLE = 0.12;
+const SCRIM_FADE = 0.3;
+
+const sweepStep = (n: number, phase: "open" | "close") =>
+  Math.min(PILE_STEP[phase], PILE_SWEEP[phase] / Math.max(1, n));
+
 const motionFor = (
   list: string[],
   fn: (index: number, id: string) => Motion,
@@ -31,9 +39,9 @@ export interface TableEngine {
   sel: string | null;
   hover: string | null;
   viewing: boolean;
+  dimming: boolean;
   busy: boolean;
   started: boolean;
-  /** Bumps on every discard, to retrigger the count animation. */
   discardCount: number;
   placements: PlacementMap;
   motion: MotionMap;
@@ -50,10 +58,6 @@ export interface TableEngine {
   shuffleAndDeal: (reset: boolean) => void;
 }
 
-/**
- * Owns everything that happens on the table: which cards are where, how they
- * travel between those places, and the timed sequences that shuffle and deal.
- */
 export function useTableEngine(
   cardIds: string[],
   geo: Geometry,
@@ -67,24 +71,32 @@ export function useTableEngine(
   const [overrides, setOverrides] = useState<Overrides>({});
   const [motion, setMotion] = useState<MotionMap>({});
   const [viewing, setViewing] = useState(false);
+  const [collapsing, setCollapsing] = useState(false);
+  const [dimming, setDimming] = useState(false);
   const [busy, setBusy] = useState(false);
   const [started, setStarted] = useState(false);
   const [discardCount, setDiscardCount] = useState(0);
 
   const { after, clear } = useTimers();
 
-  /* one factor shortens every duration when the player asked for less motion */
   const K = usePrefersReducedMotion() ? 0.35 : 1;
 
   const placements = useMemo(
     () =>
-      computePlacements({ stock, spread, pile, sel, hover, viewing, overrides, geo }),
-    [stock, spread, pile, sel, hover, viewing, overrides, geo],
+      computePlacements({
+        stock,
+        spread,
+        pile,
+        sel,
+        hover,
+        viewing,
+        collapsing,
+        overrides,
+        geo,
+      }),
+    [stock, spread, pile, sel, hover, viewing, collapsing, overrides, geo],
   );
 
-  /* --------------------------- pointer focus --------------------------- */
-
-  /** Hover retargets with its own snappy timing, ignoring any deal stagger. */
   const hoverTo = (id: string | null) => {
     if (hover === id) return;
     const touched = [hover, id].filter((x): x is string => x !== null);
@@ -102,18 +114,19 @@ export function useTableEngine(
     hoverTo(spread[next]);
   };
 
-  /* ---------------------------- discard pile ---------------------------- */
-
   const openPile = () => {
     if (busy || sel !== null || !pile.length) return;
+    const step = sweepStep(pile.length, "open");
     setMotion((m) => ({
       ...m,
       ...motionFor(pile, (i) => ({
-        d: Math.min(i, 26) * 0.016 * K,
-        t: 0.46 * K,
+        d: i * step * K,
+        t: PILE_TRAVEL.open * K,
         e: EASE_BACK,
       })),
     }));
+    setCollapsing(false);
+    setDimming(false);
     setViewing(true);
     play("slide");
   };
@@ -121,19 +134,25 @@ export function useTableEngine(
   const closePile = () => {
     if (!viewing) return;
     const n = pile.length;
+    const step = sweepStep(n, "close");
     setMotion((m) => ({
       ...m,
       ...motionFor(pile, (i) => ({
-        d: Math.min(n - 1 - i, 26) * 0.012 * K,
-        t: 0.4 * K,
+        d: (n - 1 - i) * step * K,
+        t: PILE_TRAVEL.close * K,
         e: EASE_BACK,
       })),
     }));
+
     setViewing(false);
+    setCollapsing(true);
+    setDimming(true);
+
+    const home = ((n - 1) * step + PILE_TRAVEL.close) * K + PILE_SETTLE;
+    after(Math.max(0, home - SCRIM_FADE) * 1000, () => setDimming(false));
+    after(home * 1000, () => setCollapsing(false));
     play("deal");
   };
-
-  /* ------------------------------ the deal ------------------------------ */
 
   const dealAll = (order: string[]) => {
     const step = Math.min(0.05, 1.1 / Math.max(1, order.length));
@@ -154,6 +173,9 @@ export function useTableEngine(
     setHover(null);
     setSel(null);
     setViewing(false);
+    /* clear() just dropped any pending collapse timers, so retire both here */
+    setCollapsing(false);
+    setDimming(false);
 
     const airborne = Object.keys(overrides).filter((id) => !pile.includes(id));
     const gathered = [...spread, ...airborne, ...stock];
@@ -232,9 +254,6 @@ export function useTableEngine(
     after(clock, () => dealAll(order));
   };
 
-  /* ------------------------------ one card ------------------------------ */
-
-  /** Lift a card out of the fan and turn it face up. */
   const pick = (id: string) => {
     if (busy || viewing || sel !== null || !spread.includes(id)) return;
     setHover(null);
@@ -308,9 +327,6 @@ export function useTableEngine(
     });
   };
 
-  /* ------------------------------ readouts ------------------------------ */
-
-  /** Only cards that are settled and visible drift; the rest would look noisy. */
   const isSwaying = (id: string) => {
     if (overrides[id]) return false;
     if (id === sel) return false;
@@ -328,6 +344,7 @@ export function useTableEngine(
     sel,
     hover,
     viewing,
+    dimming,
     busy,
     started,
     discardCount,
